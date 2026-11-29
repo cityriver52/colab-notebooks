@@ -61,8 +61,8 @@ wf = {
     "136": {"class_type": "MiniMaxH3ReferenceToVideo", "inputs": {
         "clip": ["128", 0], "vae": ["119", 0], "audio_vae": ["120", 0],
         "prompt": PROMPT_TEXT, "width": 864, "height": 480, "length": 124, "ref_image_size": "match",
-        "ref_image_1": ["137", 0], "ref_image_2": ["139", 0],
-        "ref_video_1": ["151", 0], "ref_video_2": ["153", 0]}},
+        "ref_images": {"ref_image_1": ["137", 0], "ref_image_2": ["139", 0]},
+        "ref_videos": {"ref_video_1": ["151", 0], "ref_video_2": ["153", 0]}}},
     "129": {"class_type": "RandomNoise", "inputs": {"noise_seed": 12345}},
     "126": {"class_type": "BasicGuider", "inputs": {"model": ["127", 0], "conditioning": ["136", 0]}},
     "123": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "res_multistep"}},
