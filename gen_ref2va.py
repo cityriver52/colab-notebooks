@@ -1,5 +1,6 @@
 import json, os, time, urllib.request
 
+print('gen_ref2va v3 (nested-dict refs)')
 BASE = 'http://127.0.0.1:8188'
 RAW = 'https://raw.githubusercontent.com/cityriver52/colab-notebooks/main/refs/'
 MODELS = '/content/ComfyUI/models'
