@@ -96,7 +96,12 @@ for _ in range(180):
             print('outputs:', json.dumps(hist[pid]['outputs'])[:600])
             break
         if st.get('status_str') == 'error':
-            print('ERROR detail:', json.dumps(hist[pid])[:2500])
+            for ev, data in st.get('messages', []):
+                if ev in ('execution_error', 'execution_interrupted'):
+                    print('ERROR at node', data.get('node_id'), data.get('node_type'))
+                    print('exception:', data.get('exception_type'), '-', data.get('exception_message'))
+                    tb = data.get('traceback') or []
+                    print('traceback tail:', ''.join(tb[-4:])[:900] if tb else '(none)')
             break
 else:
     print('timeout waiting for generation')
